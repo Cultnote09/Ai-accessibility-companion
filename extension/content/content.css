@@ -1,0 +1,177 @@
+/* Site-wide Accessibility Overrides (prefixed with iac-) */
+
+html.iac-active.iac-theme-light,
+html.iac-active.iac-theme-light body {
+  background-color: #f7f8fc !important;
+  color: #20243a !important;
+}
+
+html.iac-active.iac-theme-dark,
+html.iac-active.iac-theme-dark body {
+  background-color: #171827 !important;
+  color: #f6f6ff !important;
+}
+html.iac-active.iac-theme-dark a {
+  color: #aeb4ff !important;
+}
+
+html.iac-active.iac-theme-warm,
+html.iac-active.iac-theme-warm body {
+  background-color: #fff8e9 !important;
+  color: #3d3021 !important;
+}
+html.iac-active.iac-theme-warm a {
+  color: #895a17 !important;
+}
+
+html.iac-active.iac-high-contrast,
+html.iac-active.iac-high-contrast body,
+html.iac-active.iac-high-contrast main,
+html.iac-active.iac-high-contrast article,
+html.iac-active.iac-high-contrast section,
+html.iac-active.iac-high-contrast header,
+html.iac-active.iac-high-contrast nav {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+html.iac-active.iac-high-contrast a {
+  color: #ffeb3b !important;
+  text-decoration: underline !important;
+}
+html.iac-active.iac-high-contrast :focus-visible {
+  outline: 3px solid #ffeb3b !important;
+  outline-offset: 3px !important;
+}
+
+/* Typography & Spacing */
+html.iac-active.iac-font-inter body,
+html.iac-active.iac-font-inter body * {
+  font-family: Inter, system-ui, -apple-system, sans-serif !important;
+}
+html.iac-active.iac-font-lexend body,
+html.iac-active.iac-font-lexend body * {
+  font-family: Lexend, system-ui, -apple-system, sans-serif !important;
+}
+html.iac-active.iac-font-atkinson body,
+html.iac-active.iac-font-atkinson body * {
+  font-family: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif !important;
+}
+
+html.iac-active.iac-typography body {
+  zoom: var(--iac-font-scale, 1);
+  line-height: var(--iac-line-height, 1.5) !important;
+  letter-spacing: var(--iac-letter-spacing, 0em) !important;
+}
+html.iac-active.iac-typography p,
+html.iac-active.iac-typography li,
+html.iac-active.iac-typography td,
+html.iac-active.iac-typography th,
+html.iac-active.iac-typography label,
+html.iac-active.iac-typography input,
+html.iac-active.iac-typography textarea {
+  line-height: var(--iac-line-height, 1.5) !important;
+  letter-spacing: var(--iac-letter-spacing, 0em) !important;
+}
+
+/* Reduced Motion */
+html.iac-active.iac-reduce-motion *,
+html.iac-active.iac-reduce-motion *::before,
+html.iac-active.iac-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Large Touch Targets */
+html.iac-active.iac-large-targets button,
+html.iac-active.iac-large-targets [role="button"],
+html.iac-active.iac-large-targets input:not([type="checkbox"]):not([type="radio"]),
+html.iac-active.iac-large-targets select {
+  min-height: var(--iac-touch-size, 48px) !important;
+  min-width: var(--iac-touch-size, 48px) !important;
+}
+
+/* Visible Focus Outline */
+html.iac-active :focus-visible {
+  outline: 3px solid #3434b8 !important;
+  outline-offset: 2px !important;
+}
+
+/* Dwell Tap Indicator */
+.iac-dwell-ring {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 4px solid #5555c7;
+  background: rgba(85, 85, 199, 0.2);
+  pointer-events: none;
+  z-index: 2147483646;
+  transform: translate(-50%, -50%) scale(0.8);
+  transition: transform 0.15s ease;
+}
+
+/* Floating Overlay Panel */
+#iac-overlay {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: min(420px, calc(100vw - 32px));
+  max-height: 75vh;
+  overflow-y: auto;
+  z-index: 2147483647;
+  background: #ffffff;
+  color: #1a1d20;
+  border: 2px solid #5555c7;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  padding: 18px;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  text-align: left;
+}
+#iac-overlay * {
+  box-sizing: border-box;
+}
+#iac-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+#iac-overlay-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #20243a;
+}
+#iac-overlay-body {
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  white-space: pre-wrap;
+  color: #20243a;
+}
+#iac-overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.iac-overlay-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e0;
+  background: #f8f9fa;
+  color: #1a1d20;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.iac-overlay-btn-primary {
+  background: #5555c7;
+  color: #ffffff;
+  border-color: #5555c7;
+}
