@@ -79,20 +79,10 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-### 3. Configure Environment Variables
 
-Open `backend/.env` and configure your Gemini API credentials:
 
-```env
-GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=your_available_gemini_model
-```
 
-Gemini integration is optional. Without an API key, the application uses its available offline fallbacks.
-
-**Security:** Never commit your `.env` file or expose your API key in frontend code.
-
-### 4. Start the Backend
+### 3. Start the Backend
 
 From the `backend` directory, run:
 
@@ -108,7 +98,7 @@ Interactive API documentation:
 
 `http://127.0.0.1:8000/docs`
 
-### 5. Frontend Setup
+### 4. Frontend Setup
 
 Open a second terminal:
 
@@ -124,7 +114,7 @@ Open the Vite development URL:
 
 `http://localhost:5173`
 
-### 6. Production Build
+### 5. Production Build
 
 To create and preview the production frontend build:
 
